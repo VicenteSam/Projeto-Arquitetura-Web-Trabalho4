@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Usuário</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .register-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 16px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background: #007bff;
+            padding: 12px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .erro-msg {
+            background: #f8d7da;
+            color: #dc3545;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            text-align: center;
+            border: 1px solid #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+        <h2>Criar Nova Conta</h2>
+
+        <% if (erro === 'email_existente') { %>
+            <p class="erro-msg">Este e-mail já está cadastrado!</p>
+        <% } %>
+
+        <form action="/register" method="POST">
+
+            <!-- CSRF obrigatório -->
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <label for="nome">Nome:</label>
+            <input type="text" placeholder="Seu Nome Completo" name="nome" required>
+
+            <label for="email">Email:</label>
+            <input type="email" placeholder="Seu E-mail" name="email" required>
+
+            <label for="cargo">Cargo:</label>
+            <input type="text" placeholder="Seu Cargo/Função" name="cargo" required>
+
+            <label for="senha">Senha:</label>
+            <input type="password" placeholder="Crie uma Senha Segura" name="senha" required>
+            
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <p style="text-align:center; margin-top:15px;">
+            <a href="/login">Já tenho cadastro — Fazer Login</a>
+        </p>
+    </div>
+
+</body>
+</html>
